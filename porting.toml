@@ -15,6 +15,7 @@ inputs = ["Live OPD2513 (OP6547L1, ColorOS OPD2513_16.0.10.500(CN01), Android 16
 configuration = ["Format 2 board.toml targeting upstream macos-27.3-26C5035r (Mac17,11 / chip_id 6050, Snapdragon 8 Elite Gen 5 brand string), local sm8850 SoC feed, portable archive wrapper scripts in scripts/, iceland_macos_defconfig with bound APFS Data volume UUID 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96, and UniXNU porting-record CI workflow."]
 procedure = ["./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland && ./unixnu fetch && ./unixnu status --json && ./unixnu tree"]
 findings = [
+  "2026-12-27: normalized edited patch/series/porting files back to LF: a CRLF rewrite made git apply reject every iceland-board-ufs-pac.patch hunk (patch failed at bsd_init.c:785 and others).",
   "2026-12-27: device build scripts no longer pass -Wno-unnecessary-virtual-specifier (Xcode 26.3/26.6 clang rejects it); the workflow strip step also covers the device checkout.",
   "2026-12-01: Phase 0 live capture confirmed 16 GB RAM (differs from 12 GB OPD2514), SM8850P 8-core topology, bootimg v4, 768 MiB fastboot max-download-size, and active slot _b (slot _a unbootable).",
   "2026-12-06: Bound dedicated non-overlapping 300.000 GiB sda16 unixnu partition (LBA 45801216..124444415), added dyld text_fixups for 8-bit BGRA WindowServer scanout, reserved Low-DDR DMA arenas (0xac000000 Audio + 0xb0000000 Wi-Fi), and set product-soc-name to Qualcomm Snapdragon 8 Elite Gen 5.",
@@ -280,6 +281,7 @@ inputs = ["Upstream macos-27.3-26C5035r profile (Mac17,11 / k114cap), bootimg v4
 configuration = ["board.toml [payload], [payload.adt], [payload.runtime]; 9 board patches in patches/xnu-12377/series; SoftwareAES + AppleKeyStoreState PAC bindings; Linux cross-compile arm64e + pure-Go blacktop/ipsw AEA decryption."]
 procedure = ["./unixnu build kernel --out <out-dir> && build prelinked MH_FILESET boot.img"]
 findings = [
+  "2026-12-27: normalized edited patch/series/porting files back to LF: a CRLF rewrite made git apply reject every iceland-board-ufs-pac.patch hunk (patch failed at bsd_init.c:785 and others).",
   "2026-12-27: link fixes for the 12+256 build: IcelandSourceStorage.cpp defines the no-op sheng_sched_note_gpu_client_thread hook, and iceland-board-ufs-pac.patch now also defines opd2513_ufs_panic_screen_flush (weak_import target in IcelandPlatformPower.cpp).",
   "2026-12-01: Built 136 MiB full prelinked MH_FILESET kernel.macho on WSL2 Linux with zero unresolved symbols; decrypted all IPSW DMGs with 100% SHA-256 match and generated verified data.dbr (UUID 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96).",
   "2026-12-04: Completed 9-patch xnu-12377 series covering UFS/PAC/PSCI, 4K 39-bit VA, early panic diagnostics, Darwin 26 lockdown sysctl, block descriptor PAC, arm64e PTMF workloop, UFS partition reads, Wi-Fi association events, and Normal-NC Wi-Fi DMA; prelinked KeyStoreProbe and SoftwareAesProbe against 26C5035r.",
