@@ -288,12 +288,21 @@ jobs:
         if: inputs.root_storage
         run: |
           df -h /
-          sudo rm -rf /Applications/Xcode*.app /Library/Developer/CoreSimulator /Library/Developer/Xcode/DerivedData
+          set +e
+          sudo rm -rf /Library/Developer/CoreSimulator
+          echo "rm CoreSimulator rc=$?"
+          sudo rm -rf /Library/Developer/Xcode/DerivedData
+          echo "rm DerivedData rc=$?"
+          sudo rm -rf /Applications/Xcode*.app
+          echo "rm Xcode rc=$?"
           rm -rf UniXNU/out/iceland/*/*/tree/build/xnu
-          rm -rf UniXNU/out/iceland/*/*/tree/build/native-metal-plugin-* UniXNU/out/iceland/*/*/tree/build/native-legacy-display
+          echo "rm xnu build rc=$?"
+          rm -rf UniXNU/out/iceland/*/*/tree/build/native-metal-plugin-*
+          rm -rf UniXNU/out/iceland/*/*/tree/build/native-legacy-display
           rm -rf uefi-iceland/Build
           rm -rf ~/Library/Caches/Homebrew ~/Library/Caches/pip
           df -h /
+          echo "disk free done"
 
       - name: Build root storage
         if: inputs.root_storage
