@@ -214,7 +214,7 @@ index fea9411..22ea59c 100644
  	if (c == '\n') {
  		uart_putc('\r');
  	}
-@@ -185,3 +187,1030 @@ serial_getc(void)
+@@ -185,3 +187,1031 @@ serial_getc(void)
  {
  	return uart_getc();
  }
@@ -284,10 +284,6 @@ index fea9411..22ea59c 100644
 +#define OPD_LOG_FIRST_LBA     49736ULL
 +#define OPD_LOG_MAX_SECTORS   2048ULL
 +#define OPD_RAWDUMP_LAST_LBA  115271ULL
-+/* 256GB plan B dual-boot (Android userdata 4444908..39833594 + macOS unixnu 84 GiB).
-+ * Plan A (macOS-only) instead uses 4444908 / 61853690; the 16GB+512GB baseline used
-+ * 45801216 / 124444415. Must match the on-disk GPT exactly or opd_verify_gpt_locked()
-+ * fails and the macOS Data volume becomes read-only. */
 +#define OPD_UNIXNU_FIRST_LBA  39833595ULL
 +#define OPD_UNIXNU_LAST_LBA   61853690ULL
 +#define OPD_UNIXNU_SECTORS    (OPD_UNIXNU_LAST_LBA - OPD_UNIXNU_FIRST_LBA + 1ULL)
