@@ -160,11 +160,25 @@ jobs:
 
       - name: Drop clang warning flags removed in Xcode 26.6
         run: |
-          grep -rlZ -- '-Wno-unnecessary-virtual-specifier' UniXNU UniXNU-sheng 2>/dev/null \
-            | xargs -0 -r sed -i 's/-Wno-unnecessary-virtual-specifier//g'
-          grep -rlZ -- '-Wno-unused-but-set-global' UniXNU UniXNU-sheng 2>/dev/null \
-            | xargs -0 -r sed -i 's/-Wno-unused-but-set-global//g'
-          echo "clang flag strip done"
+          python3 - <<'PY'
+          from pathlib import Path
+          flags = ('-Wno-unnecessary-virtual-specifier', '-Wno-unused-but-set-global')
+          for root in (Path('UniXNU'), Path('UniXNU-sheng')):
+              for p in root.rglob('*'):
+                  if not p.is_file() or p.suffix not in ('.py', '.sh', '.toml', '.mk', '.txt', '.inc'):
+                      continue
+                  try:
+                      text = p.read_text(encoding='utf-8')
+                  except Exception:
+                      continue
+                  new = text
+                  for flag in flags:
+                      new = new.replace(flag, '')
+                  if new != text:
+                      p.write_text(new, encoding='utf-8')
+                      print('stripped', p)
+          print('clang flag strip done')
+          PY
 
       - name: Stage firmware and vendor DXE into the build tree
         run: |
