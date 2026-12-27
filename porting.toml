@@ -21,6 +21,7 @@ findings = [
   "2026-12-27: Rebased the 12GB+256GB adaptation onto the latest upstream UniXNU/UniXNU-iceland main (ACM, camera, DP, video, sleep, SysCfg kept). Added .github/workflows/macos-lab.yml (macOS-26 runner) and scripts/extract-files.py, scripts/package.sh, scripts/prepare-macos-install.py.",
   "2026-12-27: macos-lab.yml defaults now point at Lolip-Box/UniXNU-sm8850-common (reconstructed minimal SoC feed) and Lolip-Box/opd2513-firmware (private), firmware checkout uses the FIRMWARE_TOKEN secret instead of an SSH deploy key, and staging tolerates a missing firmware bundle so preflight can still run.",
   "2026-12-27: GPU firmware pins updated to this unit's vendor blobs (OPD2513_16.0.7.202): gmu 725344bc..., zap 1cf0723c...; sqe/aqe unchanged. Touch firmware FW_NT36536_HUAXING.img is not in the vendor image and must come from odm.",
+  "2026-12-27: macos-lab.yml gained a runner input (default macos-26, fallback macos-15) and a Select Xcode step (Xcode 26.6 -> latest Xcode_26* -> Xcode.app) because macos-26 hosted capacity left the job queued.",
   "2026-12-07: Removed machine-specific absolute paths from board.toml and Python build helpers via portable scripts/ wrappers and environment-overridable relative paths, and hardened .gitignore to exclude all binary/firmware artifacts.",
 ]
 completion = ["All source pins resolve; every selected component has a record; status shows the intended overrides and patch order; repository stays strictly source-only."]
