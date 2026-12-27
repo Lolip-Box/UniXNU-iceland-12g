@@ -106,7 +106,9 @@ def publish(root, owner, repo, branch, token, message):
                             {'content': content, 'encoding': 'base64'})
         if status != 201:
             fail(f'create blob {rel} -> {status}', blob)
-        tree.append({'path': rel.as_posix(), 'mode': '100644', 'type': 'blob', 'sha': blob['sha']})
+        tree.append({'path': rel.as_posix(),
+                     'mode': '100755' if (path.suffix == '.sh' or path.name == 'unixnu') else '100644',
+                     'type': 'blob', 'sha': blob['sha']})
         print(f'  blob {rel} ({path.stat().st_size} B)')
     payload = {'tree': tree}
     if parent:
