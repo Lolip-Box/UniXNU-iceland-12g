@@ -111,6 +111,7 @@ inputs = ["UFS 4.1 ufshc@1d84000 (VER=0x400, CAP=0xD5C7031F, MCQ=0, SPI 0x109), 
 configuration = ["UEFI Opd2513UfsLogDxe + XNU iceland-board-ufs-pac.patch + iceland-ufs-part-read.patch + IcelandUfs.cpp / IcelandSourceStorage.cpp built via scripts/build-iceland-source-storage.py (TARGET_OS_OSX=1 IOBlockStorageDevice ABI)."]
 procedure = ["Real-device full-6subsys-v15 unattended boot on the 16GB+512GB baseline mounting OS/SystemOS/App + persistent APFS Data on 300 GiB sda16 unixnu partition; the 12GB+256GB adaptation follows the same flow on the 84 GiB plan-B unixnu partition."]
 findings = [
+  "2026-12-27: dropped -Wno-unused-but-set-global from the build flags: Xcode 26 clang rejects the option (-Werror,-Wunknown-warning-option) in the 12+256 CI build.",
   "2026-12-01: 2 consecutive unmanned UEFI UFS 4.1 write/reset/readback rounds passed; non-destructive F2FS resize created 300.000 GiB sda16 unixnu partition (LBA 45801216..124444415).",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): IcelandUfs + IcelandSourceStorage mounted OS/SystemOS/App + persistent Data on sda16 and booted macOS 27.3 launchd/WindowServer cleanly.",
   "2026-12-05: Serialized UFS heartbeat flushes with iceland_ufs_io_lock, added iceland-ufs-part-read.patch for partition-backed firmware reads, and refactored build-iceland-source-storage.py to remove hardcoded workspace paths.",
@@ -134,6 +135,7 @@ inputs = ["9800000.qcom,mdss_mdp (DPU 13.0), dual-DSI panel XN251_P_D_A0024_vid 
 configuration = ["NativeLegacyDisplay (26C5035r PAC vtable bound via legacy-display-26C5035r.json) + IcelandLegacyDisplayProbe.cpp + IcelandDpuDirect.cpp (dpu-direct=1 zero-copy direct scanout + vsync-lock) + IcelandBacklight.cpp (AppleARMBacklight dual KTZ8869) + dyld 8-bit BGRA text_fixups."]
 procedure = ["Real-device full-6subsys-v15 unattended boot on OPD2513 (NativeLegacyDisplay + WindowServer 3392x2400) followed by DPU 13.0 direct scanout and dual KTZ8869 backlight integration."]
 findings = [
+  "2026-12-27: dropped -Wno-unused-but-set-global from the build flags: Xcode 26 clang rejects the option (-Werror,-Wunknown-warning-option) in the 12+256 CI build.",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): 3392x2400 NativeLegacyDisplay + NativeGOPPresenter + WindowServer 8-bit BGRA presentation active with zero faults.",
   "2026-12-06: Implemented SM8850P DPU 13.0 zero-copy direct scanout (package/IcelandDpuDirect.cpp, dpu-direct=1) with Display SMMU context bank mapping and vsync-lock support, plus dual KTZ8869 I2C backlight control (package/power/IcelandBacklight.cpp).",
 ]
@@ -177,6 +179,7 @@ inputs = ["Adreno 840 real silicon (chip_id 0x44050a31, gen8_2_1, 18 MiB GMEM, 6
 configuration = ["libAdreno740.a built via scripts/build-iceland-adreno840.py (AGXAccelerator ABI v2, MetalPluginName=NativeAdrenoMetal, ICELAND_GPU_FW_DIR local firmware input) + arm64e NativeAdrenoMetal.bundle."]
 procedure = ["Real-device full-6subsys-v13 & full-6subsys-v15 unattended boots on OPD2513 (iceland-gpu=11, gpu-metal=1, gpu-addon=1, gpu-bundle-system=1) + cargo test (27/27 passed)."]
 findings = [
+  "2026-12-27: dropped -Wno-unused-but-set-global from the build flags: Xcode 26 clang rejects the option (-Werror,-Wunknown-warning-option) in the 12+256 CI build.",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v13 & v15): Adreno 840 KMD passed 34/34 submissions (chip_id=0x44050a31, gmu=0x50030027, slices=0x7, zap auth=0), published AGXAccelerator (MetalPluginName=NativeAdrenoMetal); macOS 27.3 WindowServer and Installer Progress rendered through NativeAdrenoMetal.bundle and retired fence=7 cleanly (sub=7 ret=7, opens=5, grants=3, zero hangs/faults, zero Vulkan/Turnip/LLVM).",
   "2026-12-06: Added level gpuIrq storm guard, Adreno 840 DCVS + TSENS awareness, A840 coherence probe, dynamic GPU DDR BW scaling + 160 MHz desktop idle power-save, and 45s boot boost before idle power-save in package/adreno840/IcelandGpuPower.cpp.",
 ]
@@ -221,6 +224,7 @@ inputs = ["SM8850P ADSP (remoteproc-adsp@03000000, SMEM 0x81d00000, IPCC 0x01106
 configuration = ["IcelandAdspFirmware.c + IcelandAdspProbe.cpp + IcelandAudioProbe.cpp (PRIMARY_TDM_RX_0 12.288 MHz 8x32b, 2-stage 95 Hz HPF + 150 Hz bass EQ) + IcelandTfa98xx.c (6x TFA9866 init + 4-step DAPM) + ShengAudioService.cpp."]
 procedure = ["Real-device full-6subsys-v15 unattended boot on OPD2513 (adsp=2, audio=3), followed by 6-speaker PRIMARY_TDM_RX_0 and TFA9866 DAPM playback bring-up."]
 findings = [
+  "2026-12-27: dropped -Wno-unused-but-set-global from the build flags: Xcode 26 clang rejects the option (-Werror,-Wunknown-warning-option) in the 12+256 CI build.",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): ADSP SMEM/CMDDB/GLINK ready (smem_part=0, items=0x10c, rsc_drv=0x00040300, GLINK tx=0x19d060(16384)); ShengAudio IOKit service published (postRc=0, 48kHz stereo HAL ready); all 6 real NXP TFA9866 speaker amps ACKed and identified (mask=0x3f, revs=9866x6); coreaudiod running cleanly.",
   "2026-12-05: Added BSD VFS ADSP firmware loader (IcelandAdspFirmware.c), full 6-speaker PRIMARY_TDM_RX_0 (12.288 MHz 8x32b) AudioReach routing, TFA9866 factory init + 4-step DAPM sequence, and 2-stage speaker protection/EQ filter (95 Hz Butterworth HPF + 150 Hz bass warmth EQ).",
 ]
