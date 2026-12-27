@@ -25,6 +25,7 @@ findings = [
   "2026-12-27: macos-lab.yml strips -Wno-unnecessary-virtual-specifier / -Wno-unused-but-set-global from core and sheng scripts after checkout: Xcode 26.6 clang rejects them (-Werror,-Wunknown-warning-option).",
   "2026-12-27: macos-lab.yml runs QcomIris tools/fetch-sources.py after checkout: the video build needs the pinned Linux iris sources in deps/linux (iris_vpu_buffer.c was missing).",
   "2026-12-27: board.toml gained [bootimg] dtb = ../device-tree/hardware.dtb: the pack step failed with 'device tree (--dtb) not found: None' without it (the 12+256 fork carried the same section).",
+  "2026-12-27: macos-lab.yml frees disk before the userdata build (Xcode, CoreSimulator, xnu build tree, UEFI build): the 16.27 GiB userdata image hit 'No space left on device' after a successful Build images step.",
   "2026-12-27: GPU firmware pins updated to this unit's vendor blobs (OPD2513_16.0.7.202): gmu 725344bc..., zap 1cf0723c...; sqe/aqe unchanged. Touch firmware FW_NT36536_HUAXING.img is not in the vendor image and must come from odm.",
   "2026-12-27: macos-lab.yml gained a runner input (default macos-26, fallback macos-15) and a Select Xcode step (Xcode 26.6 -> latest Xcode_26* -> Xcode.app) because macos-26 hosted capacity left the job queued.",
   "2026-12-27: publish_and_build.py now marks scripts/package.sh executable (mode 100755) in the GitHub tree; the first successful runner start failed with 'scripts/package.sh: Permission denied'. GITHUB_BUILD.md and the publish helper are covered by this area.",

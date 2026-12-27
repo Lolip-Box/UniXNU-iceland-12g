@@ -284,6 +284,17 @@ jobs:
         working-directory: device
         run: scripts/package.sh --os macos-27 --uefi ../uefi-iceland
 
+      - name: Free disk space for the userdata image
+        if: inputs.root_storage
+        run: |
+          df -h /
+          sudo rm -rf /Applications/Xcode*.app /Library/Developer/CoreSimulator /Library/Developer/Xcode/DerivedData
+          rm -rf UniXNU/out/iceland/*/*/tree/build/xnu
+          rm -rf UniXNU/out/iceland/*/*/tree/build/native-metal-plugin-* UniXNU/out/iceland/*/*/tree/build/native-legacy-display
+          rm -rf uefi-iceland/Build
+          rm -rf ~/Library/Caches/Homebrew ~/Library/Caches/pip
+          df -h /
+
       - name: Build root storage
         if: inputs.root_storage
         working-directory: UniXNU
