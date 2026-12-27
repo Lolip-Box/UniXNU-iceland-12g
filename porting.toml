@@ -15,6 +15,7 @@ inputs = ["Live OPD2513 (OP6547L1, ColorOS OPD2513_16.0.10.500(CN01), Android 16
 configuration = ["Format 2 board.toml targeting upstream macos-27.3-26C5035r (Mac17,11 / chip_id 6050, Snapdragon 8 Elite Gen 5 brand string), local sm8850 SoC feed, portable archive wrapper scripts in scripts/, iceland_macos_defconfig with bound APFS Data volume UUID 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96, and UniXNU porting-record CI workflow."]
 procedure = ["./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland && ./unixnu fetch && ./unixnu status --json && ./unixnu tree"]
 findings = [
+  "2026-12-27: device build scripts no longer pass -Wno-unnecessary-virtual-specifier (Xcode 26.3/26.6 clang rejects it); the workflow strip step also covers the device checkout.",
   "2026-12-01: Phase 0 live capture confirmed 16 GB RAM (differs from 12 GB OPD2514), SM8850P 8-core topology, bootimg v4, 768 MiB fastboot max-download-size, and active slot _b (slot _a unbootable).",
   "2026-12-06: Bound dedicated non-overlapping 300.000 GiB sda16 unixnu partition (LBA 45801216..124444415), added dyld text_fixups for 8-bit BGRA WindowServer scanout, reserved Low-DDR DMA arenas (0xac000000 Audio + 0xb0000000 Wi-Fi), and set product-soc-name to Qualcomm Snapdragon 8 Elite Gen 5.",
   "2026-12-13: (12GB+256GB adaptation) Live FDT of the SAMSUNG KLUEG4RHKF-F0H1 unit (61,853,696 x 4096 B) shows ddr-regions 2+4+6 GiB (top 0xb00000000); plan-B dual boot binds unixnu LBA 39833595..61853690 (84 GiB, Android userdata 135 GiB); dts high window 0x8c0000000 + 9 GiB; data_gib 64; board.toml [payload] dram_size=0x240000000 (9 GiB ADT check).",
@@ -136,6 +137,7 @@ inputs = ["9800000.qcom,mdss_mdp (DPU 13.0), dual-DSI panel XN251_P_D_A0024_vid 
 configuration = ["NativeLegacyDisplay (26C5035r PAC vtable bound via legacy-display-26C5035r.json) + IcelandLegacyDisplayProbe.cpp + IcelandDpuDirect.cpp (dpu-direct=1 zero-copy direct scanout + vsync-lock) + IcelandBacklight.cpp (AppleARMBacklight dual KTZ8869) + dyld 8-bit BGRA text_fixups."]
 procedure = ["Real-device full-6subsys-v15 unattended boot on OPD2513 (NativeLegacyDisplay + WindowServer 3392x2400) followed by DPU 13.0 direct scanout and dual KTZ8869 backlight integration."]
 findings = [
+  "2026-12-27: device build scripts no longer pass -Wno-unnecessary-virtual-specifier (Xcode 26.3/26.6 clang rejects it); the workflow strip step also covers the device checkout.",
   "2026-12-27: dropped -Wno-unused-but-set-global from the build flags: Xcode 26 clang rejects the option (-Werror,-Wunknown-warning-option) in the 12+256 CI build.",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v15): 3392x2400 NativeLegacyDisplay + NativeGOPPresenter + WindowServer 8-bit BGRA presentation active with zero faults.",
   "2026-12-06: Implemented SM8850P DPU 13.0 zero-copy direct scanout (package/IcelandDpuDirect.cpp, dpu-direct=1) with Display SMMU context bank mapping and vsync-lock support, plus dual KTZ8869 I2C backlight control (package/power/IcelandBacklight.cpp).",
@@ -181,6 +183,7 @@ inputs = ["Adreno 840 real silicon (chip_id 0x44050a31, gen8_2_1, 18 MiB GMEM, 6
 configuration = ["libAdreno740.a built via scripts/build-iceland-adreno840.py (AGXAccelerator ABI v2, MetalPluginName=NativeAdrenoMetal, ICELAND_GPU_FW_DIR local firmware input) + arm64e NativeAdrenoMetal.bundle."]
 procedure = ["Real-device full-6subsys-v13 & full-6subsys-v15 unattended boots on OPD2513 (iceland-gpu=11, gpu-metal=1, gpu-addon=1, gpu-bundle-system=1) + cargo test (27/27 passed)."]
 findings = [
+  "2026-12-27: device build scripts no longer pass -Wno-unnecessary-virtual-specifier (Xcode 26.3/26.6 clang rejects it); the workflow strip step also covers the device checkout.",
   "2026-12-27: dropped -Wno-unused-but-set-global from the build flags: Xcode 26 clang rejects the option (-Werror,-Wunknown-warning-option) in the 12+256 CI build.",
   "2026-12-02: Real-silicon verified on OPD2513 (full-6subsys-v13 & v15): Adreno 840 KMD passed 34/34 submissions (chip_id=0x44050a31, gmu=0x50030027, slices=0x7, zap auth=0), published AGXAccelerator (MetalPluginName=NativeAdrenoMetal); macOS 27.3 WindowServer and Installer Progress rendered through NativeAdrenoMetal.bundle and retired fence=7 cleanly (sub=7 ret=7, opens=5, grants=3, zero hangs/faults, zero Vulkan/Turnip/LLVM).",
   "2026-12-06: Added level gpuIrq storm guard, Adreno 840 DCVS + TSENS awareness, A840 coherence probe, dynamic GPU DDR BW scaling + 160 MHz desktop idle power-save, and 45s boot boost before idle power-save in package/adreno840/IcelandGpuPower.cpp.",

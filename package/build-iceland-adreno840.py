@@ -206,7 +206,7 @@ def main():
             elif not val.startswith('-W'):
                 cmd.append(val)
             i += 1
-        cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unnecessary-virtual-specifier',
+        cmd += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
                 '-Wno-c99-designator', '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
                 '-Wno-missing-designated-field-initializers', '-Wno-overloaded-virtual',
                 *common_includes, *extra]

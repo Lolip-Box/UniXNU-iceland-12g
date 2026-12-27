@@ -163,7 +163,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           flags = ('-Wno-unnecessary-virtual-specifier', '-Wno-unused-but-set-global')
-          for root in (Path('UniXNU'), Path('UniXNU-sheng')):
+          for root in (Path('UniXNU'), Path('UniXNU-sheng'), Path('device')):
               for p in root.rglob('*'):
                   if not p.is_file() or p.suffix not in ('.py', '.sh', '.toml', '.mk', '.txt', '.inc'):
                       continue
