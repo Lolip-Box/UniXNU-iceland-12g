@@ -180,6 +180,10 @@ jobs:
           print('clang flag strip done')
           PY
 
+      - name: Fetch QcomIris Linux sources
+        run: |
+          python3 UniXNU-sheng/drivers/QcomIris/tools/fetch-sources.py
+
       - name: Stage firmware and vendor DXE into the build tree
         run: |
           mkdir -p device/.cache/firmware
