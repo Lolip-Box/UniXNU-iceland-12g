@@ -25,6 +25,7 @@ findings = [
   "2026-12-27: publish_and_build.py now marks scripts/package.sh executable (mode 100755) in the GitHub tree; the first successful runner start failed with 'scripts/package.sh: Permission denied'. GITHUB_BUILD.md and the publish helper are covered by this area.",
   "2026-12-27: core_ref default bumped from 46e7331 (no NativeMetal component; runtime built the legacy AdrenoMetal bridge and failed on missing drivers/AdrenoMetal) to 62815157 (2026-12-21, includes NativeMetal for the Adreno 840 addon).",
   "2026-12-27: workflow brew list gained glslang: the NativeMetal addon path runs build-turnip-darwin.py --configure-only and meson failed with 'Program glslangValidator not found'.",
+  "2026-12-27: [payload.runtime] gpu_addon=false for the first build: the reconstructed SoC feed has no Sm8550Platform/Sm8850Platform kit, so the NativeMetal turnip configure failed on missing tree/drivers/Adreno740. Software NativeLegacyDisplay still renders; re-enable with the real feed.",
   "2026-12-07: Removed machine-specific absolute paths from board.toml and Python build helpers via portable scripts/ wrappers and environment-overridable relative paths, and hardened .gitignore to exclude all binary/firmware artifacts.",
 ]
 completion = ["All source pins resolve; every selected component has a record; status shows the intended overrides and patch order; repository stays strictly source-only."]

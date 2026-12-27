@@ -163,6 +163,11 @@ packed_data_ramdisk = true
 persistent_data = true
 
 [payload.runtime]
+# First-boot milestone: skip the NativeMetal userland bundle. The reconstructed SM8850 SoC feed
+# has no Sm8850Platform kit, so Adreno740/NativeMetal components cannot resolve for the turnip
+# build; NativeLegacyDisplay software rendering still reaches the desktop. Re-enable once the
+# real UniXNU-sm8850-common (with Sm8850Platform) is available.
+gpu_addon = false
 tool = "scripts/build-boot-runtime.py"
 target = "macos27"
 build = "26C5035r"
