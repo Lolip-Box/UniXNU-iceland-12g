@@ -160,14 +160,11 @@ jobs:
 
       - name: Drop clang warning flags removed in Xcode 26.6
         run: |
-          for f in $(grep -rl -- '-Wno-unnecessary-virtual-specifier' UniXNU UniXNU-sheng 2>/dev/null); do
-            sed -i 's/-Wno-unnecessary-virtual-specifier//g' "$f"
-            echo "stripped unnecessary-virtual-specifier: $f"
-          done
-          for f in $(grep -rl -- '-Wno-unused-but-set-global' UniXNU UniXNU-sheng 2>/dev/null); do
-            sed -i 's/-Wno-unused-but-set-global//g' "$f"
-            echo "stripped unused-but-set-global: $f"
-          done
+          grep -rlZ -- '-Wno-unnecessary-virtual-specifier' UniXNU UniXNU-sheng 2>/dev/null \
+            | xargs -0 -r sed -i 's/-Wno-unnecessary-virtual-specifier//g'
+          grep -rlZ -- '-Wno-unused-but-set-global' UniXNU UniXNU-sheng 2>/dev/null \
+            | xargs -0 -r sed -i 's/-Wno-unused-but-set-global//g'
+          echo "clang flag strip done"
 
       - name: Stage firmware and vendor DXE into the build tree
         run: |
