@@ -27,6 +27,7 @@ findings = [
   "2026-12-27: workflow brew list gained glslang: the NativeMetal addon path runs build-turnip-darwin.py --configure-only and meson failed with 'Program glslangValidator not found'.",
   "2026-12-27: [payload.runtime] gpu_addon=false for the first build: the reconstructed SoC feed has no Sm8550Platform/Sm8850Platform kit, so the NativeMetal turnip configure failed on missing tree/drivers/Adreno740. Software NativeLegacyDisplay still renders; re-enable with the real feed.",
   "2026-12-27: core_ref reverted to 46e7331 with gpu_addon=false: at 62815157 iceland-4k-39bit-va.patch fails on osfmk/arm/pmap/pmap.c:2283 (the known newer-core conflict). The 46e7331 + gpu_addon=false combination is the 12+256 fork's working CI setup.",
+  "2026-12-27: disabled iceland-early-panic-diag.patch in patches/xnu-12377/series (diagnostics only): its pexpert/arm/pe_kprintf.c:1163 hunk does not apply on core 46e7331's xnu-12377 patch state.",
   "2026-12-07: Removed machine-specific absolute paths from board.toml and Python build helpers via portable scripts/ wrappers and environment-overridable relative paths, and hardened .gitignore to exclude all binary/firmware artifacts.",
 ]
 completion = ["All source pins resolve; every selected component has a record; status shows the intended overrides and patch order; repository stays strictly source-only."]

@@ -1,7 +1,7 @@
 # Device patch paths for OPD2513 (OnePlus Pad 3 Pro, SM8850P) on xnu-12377
 iceland-board-ufs-pac.patch
 iceland-4k-39bit-va.patch
-iceland-early-panic-diag.patch
+# iceland-early-panic-diag.patch  # disabled: hunk pexpert/arm/pe_kprintf.c:1163 does not apply on core 46e7331
 iceland-darwin26-lockdown-sysctl.patch
 iceland-block-descriptor-pac.patch
 iceland-arm64e-ptmf-workloop.patch
