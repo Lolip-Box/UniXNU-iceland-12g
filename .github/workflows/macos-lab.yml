@@ -158,6 +158,17 @@ jobs:
           "$XCODE_DEV/usr/bin/xcodebuild" -version || true
           xcrun --sdk macosx --show-sdk-version || true
 
+      - name: Drop clang warning flags removed in Xcode 26.6
+        run: |
+          for f in $(grep -rl -- '-Wno-unnecessary-virtual-specifier' UniXNU UniXNU-sheng 2>/dev/null); do
+            sed -i 's/-Wno-unnecessary-virtual-specifier//g' "$f"
+            echo "stripped unnecessary-virtual-specifier: $f"
+          done
+          for f in $(grep -rl -- '-Wno-unused-but-set-global' UniXNU UniXNU-sheng 2>/dev/null); do
+            sed -i 's/-Wno-unused-but-set-global//g' "$f"
+            echo "stripped unused-but-set-global: $f"
+          done
+
       - name: Stage firmware and vendor DXE into the build tree
         run: |
           mkdir -p device/.cache/firmware
