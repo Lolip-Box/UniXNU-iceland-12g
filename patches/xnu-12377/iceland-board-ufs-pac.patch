@@ -214,7 +214,7 @@ index fea9411..22ea59c 100644
  	if (c == '\n') {
  		uart_putc('\r');
  	}
-@@ -185,3 +187,1031 @@ serial_getc(void)
+@@ -185,3 +187,1041 @@ serial_getc(void)
  {
  	return uart_getc();
  }
@@ -1245,4 +1245,14 @@ index fea9411..22ea59c 100644
 +		opd_udelay(500000);
 +		opd_psci_reset();
 +	}
++}
++
++void
++opd2513_ufs_panic_screen_flush(const char *panic_buf, size_t panic_len)
++{
++	if (!opd_vm_ready) {
++		return;
++	}
++	opd_cp_append("stage=PANIC_SCREEN\n");
++	(void)opd_ufs_flush(4, 1U, "xnu-panic-screen", panic_buf, panic_len, true);
 +}
