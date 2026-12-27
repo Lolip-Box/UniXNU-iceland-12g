@@ -10,8 +10,8 @@
 | macOS 26C5035r IPSW | **不用** | `./unixnu fetch --os macos-27` 按 profile 里的 URL（`UniversalMac_27.3_26C5035r_Restore.ipsw`）从 Apple CDN 按需分段下载 |
 | Android / ColorOS 系统镜像包（OTA 或全量包） | **不用**（除非你没有固件备份） | 构建不需要 Android 系统镜像；只需要下面这些闭源固件文件 |
 | 你这台 12+256 机器的闭源固件 | **要** | 见下表；12+256 的 GPU 固件 hash 和 16+512 不同 |
-| 私有固件仓库 + deploy key | **要**（或自建） | workflow 从 `firmware_repo` 拉固件和 vendor DXE |
-| 完整 SM8850 SoC feed | **要**（或自建） | `soc_repo` 必须含 `patches/xnu-12377/series`；当前默认仓库匿名访问 404 |
+| 私有固件仓库 + token | **要**（或自建） | workflow 从 `firmware_repo` 拉固件和 vendor DXE |
+| 完整 SM8850 SoC feed | **要**（或自建） | `soc_repo` 必须含 `patches/xnu-12377/series`；本仓库配套的 `Lolip-Box/UniXNU-sm8850-common` 是从公开骨架重建的最小版，若你拿到原版请替换 |
 | GitHub secrets | **要** | 见第 2 节 |
 
 ### 需要的固件文件（从你这台平板提取，不要进公开 Git）
@@ -51,7 +51,7 @@
 | Secret | 必填 | 说明 |
 | --- | --- | --- |
 | `UNIXNU_LAB_PASSWORD` | 是 | macOS 初始管理员（`unixnu`）密码，用于生成 Data seed |
-| `FIRMWARE_DEPLOY_KEY` | 是 | 对 `firmware_repo` 有读权限的 SSH deploy key |
+| `FIRMWARE_TOKEN` | 是 | 对 `firmware_repo` 有读权限的 token（repo scope） |
 | `UNIXNU_UNIQUE_CHIP_ID` | 否 | 平台种子（8 位十六进制），不填则用 `00000001` |
 | `SOC_FEED_TOKEN` | 视情况 | `soc_repo` 为私有仓库时的只读 token |
 
@@ -92,8 +92,8 @@ python publish_and_build.py --repo UniXNU-iceland-12g --dispatch
 
 ## 5. 常见失败与处理
 
-- `soc_repo` 404 / `patches/xnu-12377/series` 缺失：把完整的 `UniXNU-sm8850-common`（含 `patches/xnu-12377/series`、`configs/sm8850.config`、`dts/sm8850.dtsi`）推到你的仓库，用 `--input soc_repo=你/UniXNU-sm8850-common` 指定；私有仓库再配 `SOC_FEED_TOKEN`。
-- `firmware_repo` 404：默认的 `liuliujustin8-ly/opd2511-firmware` 是私有的，你没有权限就自建一个，放第 0 节的文件，配 `FIRMWARE_DEPLOY_KEY`。
+- `soc_repo` 404 / `patches/xnu-12377/series` 缺失：默认指向 `Lolip-Box/UniXNU-sm8850-common`（从公开骨架重建的最小 feed，含 `patches/xnu-12377/series`、`configs/sm8850.config`、`dts/sm8850.dtsi`）。若你有原版 `UniXNU-sm8850-common`，用 `--input soc_repo=你/UniXNU-sm8850-common` 替换；私有仓库再配 `SOC_FEED_TOKEN`。
+- `firmware_repo` 404：默认的 `Lolip-Box/opd2513-firmware` 需要你先创建并上传固件（见第 0 节），配 `FIRMWARE_TOKEN`（repo 权限的 PAT）。
 - 补丁 / prelink 报错：`core_ref` 默认 `46e733132a52…`（12+256 fork 验证过补丁可应用）。若 core 已更新，可试着改 `core_ref` 为更新的 commit，但 `iceland-4k-39bit-va.patch` 曾在新 core 的 `pmap.c` 上冲突，失败就回到默认。
 - GPU 固件 hash 不符：`allow_fw_mismatch=true`（默认）会接受并打印实际 SHA-256；确认后把 hash 写进 `package/build-iceland-adreno840.py` 的 `EXPECTED_FIRMWARE`。
 - 存储卷只读：检查设备 GPT 是否与 `board.toml` 的 `first_lba/last_lba` 一致（84 GiB，LBA `39833595..61853690`）。

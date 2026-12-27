@@ -6,7 +6,7 @@ name: iceland 12GB+256GB macOS lab (26C5035r build, no local Mac needed)
 #
 # Required repository secrets:
 #   UNIXNU_LAB_PASSWORD     initial macOS administrator password (used for the Data seed)
-#   FIRMWARE_DEPLOY_KEY     SSH deploy key with read access to firmware_repo (private)
+#   FIRMWARE_TOKEN          token with read access to firmware_repo (private)
 # Optional repository secrets:
 #   UNIXNU_UNIQUE_CHIP_ID   platform seed (8 hex digits; default 00000001)
 #   SOC_FEED_TOKEN          token with read access to soc_repo when it is private
@@ -30,7 +30,7 @@ on:
       soc_repo:
         description: SM8850 SoC feed repository (owner/name; must contain patches/xnu-12377/series)
         type: string
-        default: KMUIPRO/UniXNU-sm8850-common
+        default: Lolip-Box/UniXNU-sm8850-common
       soc_ref:
         description: SM8850 SoC feed branch or commit
         type: string
@@ -46,7 +46,7 @@ on:
       firmware_repo:
         description: private firmware bundle repository (owner/name)
         type: string
-        default: liuliujustin8-ly/opd2511-firmware
+        default: Lolip-Box/opd2513-firmware
       firmware_ref:
         description: firmware bundle branch or commit
         type: string
@@ -131,7 +131,7 @@ jobs:
           repository: ${{ inputs.firmware_repo }}
           ref: ${{ inputs.firmware_ref }}
           path: firmware
-          ssh-key: ${{ secrets.FIRMWARE_DEPLOY_KEY }}
+          token: ${{ secrets.FIRMWARE_TOKEN || github.token }}
 
       - uses: actions/setup-python@v5
         with:
