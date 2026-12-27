@@ -90,15 +90,65 @@ def build_touch_objects(
             target_h = dst / h.name
             if not target_h.exists():
                 shutil.copyfile(h, target_h)
+    # SDK-only headers (TargetConditionals.h, Availability*.h, IOGraphicsTypes.h,
+    # HIDDriverKit/DriverKit) are not in the xnu iokit tree or the build fakeroot.
+    # Stage them next to the IOHIDFamily headers from any installed Xcode SDK.
+    import subprocess as _sp
+    _sdk_paths = []
+    for _sdk_name in ('iphoneos', 'macosx'):
+        try:
+            _p = _sp.run(['xcrun', '--sdk', _sdk_name, '--show-sdk-path'],
+                         capture_output=True, text=True, timeout=30).stdout.strip()
+        except Exception:
+            _p = ''
+        if _p:
+            _sdk_paths.append(Path(_p))
+    for _sdk_dir in sorted(Path('/Applications').glob(
+            'Xcode*.app/Contents/Developer/Platforms/*.platform/Developer/SDKs/*.sdk')):
+        _sdk_paths.append(_sdk_dir)
+    _env_sdk = os.environ.get('ICELAND_MACOS_SDK')
+    if _env_sdk:
+        _sdk_paths.append(Path(_env_sdk))
+    for _sdk in _sdk_paths:
+        _sdk_usr = _sdk / 'usr/include'
+        for _hdr in ('TargetConditionals.h', 'Availability.h', 'AvailabilityInternal.h',
+                     'AvailabilityVersions.h'):
+            _src = _sdk_usr / _hdr
+            if _src.is_file() and not (hid_inc / _hdr).exists():
+                shutil.copyfile(_src, hid_inc / _hdr)
+        _gfx = (_sdk / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
+                / 'IOKit/graphics/IOGraphicsTypes.h')
+        if _gfx.is_file():
+            _gfx_dst = hid_inc / 'IOKit/graphics'
+            _gfx_dst.mkdir(parents=True, exist_ok=True)
+            if not (_gfx_dst / 'IOGraphicsTypes.h').exists():
+                shutil.copyfile(_gfx, _gfx_dst / 'IOGraphicsTypes.h')
+        for _family, _candidates in (
+            ('HIDDriverKit', (_sdk_usr / 'HIDDriverKit',
+                              _sdk / 'System/Library/Frameworks/HIDDriverKit.framework/Headers',
+                              _sdk / 'System/Library/Frameworks/HIDDriverKit.framework/Versions/A/Headers',
+                              _sdk / 'System/DriverKit/System/Library/Frameworks/HIDDriverKit.framework/Headers')),
+            ('DriverKit', (_sdk_usr / 'DriverKit',
+                           _sdk / 'System/Library/Frameworks/DriverKit.framework/Headers',
+                           _sdk / 'System/Library/Frameworks/DriverKit.framework/Versions/A/Headers',
+                           _sdk / 'System/DriverKit/System/Library/Frameworks/DriverKit.framework/Headers')),
+        ):
+            if (hid_inc / _family).is_dir():
+                continue
+            for _src_dir in _candidates:
+                if _src_dir.is_dir():
+                    _dst = hid_inc / _family
+                    _dst.mkdir(parents=True, exist_ok=True)
+                    for _h in _src_dir.glob('*.h'):
+                        shutil.copyfile(_h, _dst / _h.name)
+                    break
+    print(f'touch: staged sdk headers: TargetConditionals={(hid_inc / "TargetConditionals.h").is_file()} '
+          f'IOGraphicsTypes={(hid_inc / "IOKit/graphics/IOGraphicsTypes.h").is_file()} '
+          f'HIDDriverKit={(hid_inc / "HIDDriverKit").is_dir()} DriverKit={(hid_inc / "DriverKit").is_dir()}')
+
     macos_sdk_env = os.environ.get('ICELAND_MACOS_SDK')
     macos_sdk = Path(macos_sdk_env) if macos_sdk_env else (Path.home() / 'droidvm-build/macos/toolchains/sdks/MacOSX26.1.sdk')
     macos_sdk_kernel_hdr = macos_sdk / 'System/Library/Frameworks/Kernel.framework/Versions/A/Headers'
-    gfx_hdr = macos_sdk_kernel_hdr / 'IOKit/graphics/IOGraphicsTypes.h'
-    if gfx_hdr.is_file():
-        gfx_dst = hid_inc / 'IOKit/graphics'
-        gfx_dst.mkdir(parents=True, exist_ok=True)
-        if not (gfx_dst / 'IOGraphicsTypes.h').exists():
-            shutil.copyfile(gfx_hdr, gfx_dst / 'IOGraphicsTypes.h')
 
     sdk_kernel_hdr = macos_sdk_kernel_hdr if macos_sdk_kernel_hdr.is_dir() else (tree / '.cache/fakeroot/System/Library/Frameworks/Kernel.framework/Versions/A/Headers')
     sdk_usr_hdr = tree / '.cache/fakeroot/usr/include'
