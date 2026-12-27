@@ -62,6 +62,12 @@ extra_args = [
   "--root", "!com.apple.driver.AppleCredentialManager",
 ]
 
+[bootimg]
+# The device tree the payload stage compiles from dts/iceland.dts lands in the work dir
+# (out/<device>/<profile>/<name>/device-tree/hardware.dtb); [bootimg] dtb is resolved against
+# the assembled tree, and the boot image embeds this dtb after the firmware volume.
+dtb = "../device-tree/hardware.dtb"
+
 [device_tree]
 source = "device:dts/iceland.dts"
 include_dirs = ["soc:dts"]
