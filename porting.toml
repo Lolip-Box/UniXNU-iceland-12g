@@ -23,6 +23,7 @@ findings = [
   "2026-12-27: GPU firmware pins updated to this unit's vendor blobs (OPD2513_16.0.7.202): gmu 725344bc..., zap 1cf0723c...; sqe/aqe unchanged. Touch firmware FW_NT36536_HUAXING.img is not in the vendor image and must come from odm.",
   "2026-12-27: macos-lab.yml gained a runner input (default macos-26, fallback macos-15) and a Select Xcode step (Xcode 26.6 -> latest Xcode_26* -> Xcode.app) because macos-26 hosted capacity left the job queued.",
   "2026-12-27: publish_and_build.py now marks scripts/package.sh executable (mode 100755) in the GitHub tree; the first successful runner start failed with 'scripts/package.sh: Permission denied'. GITHUB_BUILD.md and the publish helper are covered by this area.",
+  "2026-12-27: core_ref default bumped from 46e7331 (no NativeMetal component; runtime built the legacy AdrenoMetal bridge and failed on missing drivers/AdrenoMetal) to 62815157 (2026-12-21, includes NativeMetal for the Adreno 840 addon).",
   "2026-12-07: Removed machine-specific absolute paths from board.toml and Python build helpers via portable scripts/ wrappers and environment-overridable relative paths, and hardened .gitignore to exclude all binary/firmware artifacts.",
 ]
 completion = ["All source pins resolve; every selected component has a record; status shows the intended overrides and patch order; repository stays strictly source-only."]

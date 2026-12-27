@@ -20,9 +20,9 @@ on:
   workflow_dispatch:
     inputs:
       core_ref:
-        description: UniXNU core branch or commit (46e7331 is the last iceland patch-series pin)
+        description: UniXNU core branch or commit (62815157 is the 2026-12-21 core with NativeMetal)
         type: string
-        default: 46e733132a52b16fb92f12802cfbe244814e6f2b
+        default: 62815157e9bd44a910fa8c727ad0f631d834796f
       nativemetal_ref:
         description: NativeMetal branch or commit (Adreno 840 A8XX addon)
         type: string
