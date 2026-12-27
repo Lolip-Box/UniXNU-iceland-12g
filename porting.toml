@@ -270,6 +270,7 @@ findings = [
   "2026-12-01: Built 136 MiB full prelinked MH_FILESET kernel.macho on WSL2 Linux with zero unresolved symbols; decrypted all IPSW DMGs with 100% SHA-256 match and generated verified data.dbr (UUID 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96).",
   "2026-12-04: Completed 9-patch xnu-12377 series covering UFS/PAC/PSCI, 4K 39-bit VA, early panic diagnostics, Darwin 26 lockdown sysctl, block descriptor PAC, arm64e PTMF workloop, UFS partition reads, Wi-Fi association events, and Normal-NC Wi-Fi DMA; prelinked KeyStoreProbe and SoftwareAesProbe against 26C5035r.",
   "2026-12-27: iceland-early-panic-diag.patch disabled in patches/xnu-12377/series (diagnostics only): its pexpert/arm/pe_kprintf.c:1163 hunk does not apply on core 46e7331's xnu-12377 patch state; the rest of the series is unchanged.",
+  "2026-12-27: iceland-arm64e-ptmf-workloop.patch replaced with the 12+256 fork's version: the upstream version's IOWorkLoop.cpp:707 hunk and AppleUSBHostPort clamp do not apply on core 46e7331.",
 ]
 completion = ["Kernel and prelink succeed cleanly, payload contains all declared inputs, and boot image matches OPD2513 bootimg v4 format."]
 limits = ["End-to-end one-shot scripts/package.sh release automation is not yet wrapped for iceland."]
