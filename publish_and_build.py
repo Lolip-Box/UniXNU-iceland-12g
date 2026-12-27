@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 API = 'https://api.github.com'
-SKIP_DIRS = {'.git', '__pycache__', '.cache', 'out'}
+SKIP_DIRS = {'.git', '__pycache__', 'out'}
 SKIP_FILES = {'.DS_Store'}
 
 
