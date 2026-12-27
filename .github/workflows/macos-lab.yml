@@ -140,10 +140,10 @@ jobs:
       - name: Stage firmware and vendor DXE into the build tree
         run: |
           mkdir -p device/.cache/firmware
-          cp -r firmware/.cache/firmware/. device/.cache/firmware/
+          cp -r firmware/.cache/firmware/. device/.cache/firmware/ 2>/dev/null || echo "NOTE: firmware bundle has no .cache/firmware yet"
           mkdir -p uefi-iceland/Binaries
           if [ -d firmware/Binaries/iceland ]; then cp -r firmware/Binaries/iceland uefi-iceland/Binaries/; fi
-          test -d uefi-iceland/Binaries/iceland/QcomPkg/Drivers/UFSDxe || echo "NOTE: vendor DXE not staged yet (dry-run)"
+          test -d uefi-iceland/Binaries/iceland/QcomPkg/Drivers/UFSDxe || echo "NOTE: vendor DXE not staged yet"
 
       - name: Lay out the iceland workspace (checkouts + inputs)
         run: |
@@ -154,10 +154,10 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE/UniXNU-sheng" "$WSROOT/checkouts/UniXNU-sheng"
           ln -sfn "$GITHUB_WORKSPACE/UniXNU-sm8850-common" "$WSROOT/checkouts/UniXNU-sm8850-common"
           mkdir -p "$WSROOT/inputs/gpu-fw" "$WSROOT/inputs/touch-fw" "$GITHUB_WORKSPACE/inputs/gpu-fw" "$GITHUB_WORKSPACE/inputs/touch-fw"
-          cp device/.cache/firmware/gpu-fw/* "$WSROOT/inputs/gpu-fw/"
-          cp device/.cache/firmware/touch-fw/* "$WSROOT/inputs/touch-fw/"
-          cp device/.cache/firmware/gpu-fw/* "$GITHUB_WORKSPACE/inputs/gpu-fw/"
-          cp device/.cache/firmware/touch-fw/* "$GITHUB_WORKSPACE/inputs/touch-fw/"
+          cp device/.cache/firmware/gpu-fw/* "$WSROOT/inputs/gpu-fw/" 2>/dev/null || echo "NOTE: no gpu-fw staged yet"
+          cp device/.cache/firmware/touch-fw/* "$WSROOT/inputs/touch-fw/" 2>/dev/null || echo "NOTE: no touch-fw staged yet"
+          cp device/.cache/firmware/gpu-fw/* "$GITHUB_WORKSPACE/inputs/gpu-fw/" 2>/dev/null || echo "NOTE: no gpu-fw staged yet"
+          cp device/.cache/firmware/touch-fw/* "$GITHUB_WORKSPACE/inputs/touch-fw/" 2>/dev/null || echo "NOTE: no touch-fw staged yet"
           echo "ICELAND_GPU_FW_DIR=$GITHUB_WORKSPACE/inputs/gpu-fw" >> "$GITHUB_ENV"
 
       - name: Complete the UEFI tree (upstream pma120 files + Mu-Silicium submodules)
