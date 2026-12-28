@@ -1,0 +1,18 @@
+--- a/BootShim/BootShim.S
++++ b/BootShim/BootShim.S
+@@ -39,6 +39,15 @@
+   str   x12, [x11]
+   dc    cvac, x11
+ 
++  /* Embedded payload mailbox for UniXNURamDiskDxe: magic, address, size (200 MiB) */
++  ldr   x13, =0x819F0000
++  ldr   x14, =0x314B44524E584E55
++  str   x14, [x13]
++  str   x12, [x13, #8]
++  ldr   x15, =0x0C800000
++  str   x15, [x13, #16]
++  dc    cvac, x13
++
+   /* Publish the copied instructions before executing them. */
+   dsb   sy
+   mrs   x9, ctr_el0

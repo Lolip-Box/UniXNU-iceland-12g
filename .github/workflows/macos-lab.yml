@@ -184,6 +184,13 @@ jobs:
         run: |
           python3 UniXNU-sheng/drivers/QcomIris/tools/fetch-sources.py
 
+      - name: Apply embedded-payload overlays (core 46e7331 backport + BootShim mailbox)
+        run: |
+          git -C UniXNU apply "$GITHUB_WORKSPACE/device/overlays/core-embed-payload-bootimg.patch"
+          git -C UniXNU apply "$GITHUB_WORKSPACE/device/overlays/core-embed-payload-ramdiskdxe.patch"
+          git -C uefi-iceland apply "$GITHUB_WORKSPACE/device/overlays/uefi-bootshim-mailbox.patch"
+          echo "embedded-payload overlays applied"
+
       - name: Stage firmware and vendor DXE into the build tree
         run: |
           mkdir -p device/.cache/firmware

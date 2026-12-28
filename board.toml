@@ -68,6 +68,12 @@ extra_args = [
 # the assembled tree, and the boot image embeds this dtb after the firmware volume.
 dtb = "../device-tree/hardware.dtb"
 
+[bootimg.image]
+# OnePlus ABL replaces the ramdisk field during fastboot boot; embed the UNXNFAT1
+# payload in the kernel field instead (issue #3 workaround: BootShim writes a
+# mailbox at 0x819F0000 that the patched UniXNURamDiskDxe reads).
+embed_ramdisk_in_kernel = true
+
 [device_tree]
 source = "device:dts/iceland.dts"
 include_dirs = ["soc:dts"]

@@ -10,7 +10,7 @@ summary = "OnePlus Pad 3 Pro (OPD2513 / OP6547L1, SM8850P, 12 GB RAM + 256 GB SA
 id = "configuration"
 status = "implemented"
 components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "XnuPrelink", "DarwinBoot", "GopFramebuffer", "AppleKeyStoreState", "RamBlock", "VerifiedRoot", "ArmSmmu4K"]
-paths = ["board.toml", "feeds.toml", "configs/**", ".gitignore", ".github/**", "publish_and_build.py", "GITHUB_BUILD.md", "scripts/**"]
+paths = ["board.toml", "feeds.toml", "configs/**", ".gitignore", ".github/**", "publish_and_build.py", "GITHUB_BUILD.md", "scripts/**", "overlays/**"]
 inputs = ["Live OPD2513 (OP6547L1, ColorOS OPD2513_16.0.10.500(CN01), Android 16, active slot _b) hardware baseline and live.dts."]
 configuration = ["Format 2 board.toml targeting upstream macos-27.3-26C5035r (Mac17,11 / chip_id 6050, Snapdragon 8 Elite Gen 5 brand string), local sm8850 SoC feed, portable archive wrapper scripts in scripts/, iceland_macos_defconfig with bound APFS Data volume UUID 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96, and UniXNU porting-record CI workflow."]
 procedure = ["./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland && ./unixnu fetch && ./unixnu status --json && ./unixnu tree"]
@@ -24,6 +24,7 @@ findings = [
   "2026-12-27: macos-lab.yml defaults now point at Lolip-Box/UniXNU-sm8850-common (reconstructed minimal SoC feed) and Lolip-Box/opd2513-firmware (private), firmware checkout uses the FIRMWARE_TOKEN secret instead of an SSH deploy key, and staging tolerates a missing firmware bundle so preflight can still run.",
   "2026-12-27: macos-lab.yml strips -Wno-unnecessary-virtual-specifier / -Wno-unused-but-set-global from core and sheng scripts after checkout: Xcode 26.6 clang rejects them (-Werror,-Wunknown-warning-option).",
   "2026-12-27: macos-lab.yml runs QcomIris tools/fetch-sources.py after checkout: the video build needs the pinned Linux iris sources in deps/linux (iris_vpu_buffer.c was missing).",
+  "2026-12-28: embedded-payload overlay for the OnePlus ABL ramdisk replacement: backport commit 400ef2f6 (embed_ramdisk_in_kernel) into core 46e7331, read the UNXNRDK1 mailbox at 0x819F0000 in UniXNURamDiskDxe, and make uefi-iceland BootShim write {magic,payload address,0xC800000} there; board.toml [bootimg.image] embed_ramdisk_in_kernel=true.",
   "2026-12-27: board.toml gained [bootimg] dtb = ../device-tree/hardware.dtb: the pack step failed with 'device tree (--dtb) not found: None' without it (the 12+256 fork carried the same section).",
   "2026-12-27: macos-lab.yml frees disk before the userdata build (Xcode, CoreSimulator, xnu build tree, UEFI build): the 16.27 GiB userdata image hit 'No space left on device' after a successful Build images step.",
   "2026-12-27: the disk-free step is now non-fatal (set +e, per-command rc logging): the first version failed the job after deleting Xcode for about ten minutes.",
