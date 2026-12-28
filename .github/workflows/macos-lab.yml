@@ -253,6 +253,15 @@ jobs:
               t = t.replace('TimerRelative, 250000000ULL', 'TimerRelative, 1200000000ULL')
               d.write_text(t, encoding='utf-8')
               print('watchdog timeouts extended to 120s')
+          mm = Path('uefi-iceland/Platforms/OnePlus/icelandPkg/Library/MemoryMapLib/MemoryMapLib.c')
+          t = mm.read_bytes().decode('utf-8-sig').replace('\r\n', '\n')
+          assert '0x33FDA0000ULL' in t, 'High_RAM 16GB length not found in MemoryMapLib.c'
+          t = t.replace('0x33FDA0000ULL', '0x23FDBF000ULL')
+          t = t.replace('0x8C0000000..0xBFFDA0000 (13309.6 MiB, leaves 124 KiB margin below 0xBFFDBF000 firmware reserve)',
+                        '0x8C0000000..0xAFFDBF000 (12 GB unit high window, matches /proc/iomem end 0xAFFDBEFFF)')
+          assert '0x23FDBF000ULL' in t and '0x33FDA0000ULL' not in t
+          mm.write_text(t, encoding='utf-8')
+          print('MemoryMapLib High_RAM capped to 12GB unit end 0xAFFDBF000')
           PY
           git -C uefi-iceland apply "$GITHUB_WORKSPACE/device/overlays/uefi-bootshim-mailbox-pma120.patch"
           echo "BootShim mailbox patch applied"
