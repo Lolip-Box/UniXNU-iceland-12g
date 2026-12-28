@@ -165,7 +165,9 @@ jobs:
           flags = ('-Wno-unnecessary-virtual-specifier', '-Wno-unused-but-set-global')
           for root in (Path('UniXNU'), Path('UniXNU-sheng'), Path('device')):
               for p in root.rglob('*'):
-                  if not p.is_file() or p.suffix not in ('.py', '.sh', '.toml', '.mk', '.txt', '.inc'):
+                  if not p.is_file():
+                      continue
+                  if p.suffix not in ('.py', '.sh', '.toml', '.mk', '.txt', '.inc') and not p.name.endswith('_defconfig'):
                       continue
                   try:
                       text = p.read_text(encoding='utf-8')
