@@ -240,6 +240,11 @@ jobs:
 
       - name: Patch BootShim mailbox (after the pma120 tree copy)
         run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('uefi-iceland/BootShim/BootShim.S')
+          p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n'))
+          PY
           git -C uefi-iceland apply "$GITHUB_WORKSPACE/device/overlays/uefi-bootshim-mailbox-pma120.patch"
           echo "BootShim mailbox patch applied"
 
