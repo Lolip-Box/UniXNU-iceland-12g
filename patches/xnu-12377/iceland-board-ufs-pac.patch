@@ -214,7 +214,7 @@ index fea9411..22ea59c 100644
  	if (c == '\n') {
  		uart_putc('\r');
  	}
-@@ -185,3 +187,1041 @@ serial_getc(void)
+@@ -185,3 +187,1060 @@ serial_getc(void)
  {
  	return uart_getc();
  }
@@ -1243,6 +1243,25 @@ index fea9411..22ea59c 100644
 +	(void)PE_parse_boot_argn("opd2513-panic-reboot", &panic_reboot, sizeof(panic_reboot));
 +	if (panic_reboot != 0) {
 +		opd_udelay(500000);
++		opd_psci_reset();
++	}
++}
++
++static uint32_t opd_early_panic_cnt = 0;
++void
++opd2513_ufs_early_panic(const char *msg, unsigned long caller)
++{
++	uint32_t cnt = ++opd_early_panic_cnt;
++	char line[320];
++	snprintf(line, sizeof(line), "\n[opd2513] EARLY_PANIC caller=0x%lx: %s\n",
++	    caller, msg ? msg : "(null)");
++	opd_log_str(line);
++	opd_cp_append("stage=EARLY_PANIC\n");
++	if (opd_vm_ready) {
++		(void)opd_ufs_flush(4, 1U, "xnu-early-panic", NULL, 0, true);
++	}
++	if (cnt >= 2U) {
++		opd_udelay(200000);
 +		opd_psci_reset();
 +	}
 +}
