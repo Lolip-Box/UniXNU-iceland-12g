@@ -73,6 +73,8 @@ dtb = "../device-tree/hardware.dtb"
 # payload in the kernel field instead (issue #3 workaround: BootShim writes a
 # mailbox at 0x819F0000 that the patched UniXNURamDiskDxe reads).
 embed_ramdisk_in_kernel = true
+# The embedded payload must be the packed UNXNFAT1 form the UEFI driver parses.
+ramdisk_compression = "uefi-chunks"
 
 [device_tree]
 source = "device:dts/iceland.dts"
