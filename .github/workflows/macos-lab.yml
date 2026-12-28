@@ -246,6 +246,13 @@ jobs:
           from pathlib import Path
           p = Path('uefi-iceland/BootShim/BootShim.S')
           p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n'))
+          d = Path('uefi-iceland/Platforms/OnePlus/icelandPkg/Drivers/Opd2513UfsLogDxe/Opd2513UfsLogDxe.c')
+          if d.is_file():
+              t = d.read_text(encoding='utf-8')
+              t = t.replace('#define GUARDIAN_TIMEOUT_SEC    25ULL', '#define GUARDIAN_TIMEOUT_SEC    120ULL')
+              t = t.replace('TimerRelative, 250000000ULL', 'TimerRelative, 1200000000ULL')
+              d.write_text(t, encoding='utf-8')
+              print('watchdog timeouts extended to 120s')
           PY
           git -C uefi-iceland apply "$GITHUB_WORKSPACE/device/overlays/uefi-bootshim-mailbox-pma120.patch"
           echo "BootShim mailbox patch applied"
